@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Moje Finansije</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="header-top">
+        <h1>Moje Finansije</h1>
+        <p class="subtitle">Prati prihode i rashode — dnevno, nedeljno, mesečno</p>
+      </div>
+      <div class="period-tabs" role="tablist">
+        <button class="tab active" data-period="day" role="tab">Dan</button>
+        <button class="tab" data-period="week" role="tab">Nedelja</button>
+        <button class="tab" data-period="month" role="tab">Mesec</button>
+      </div>
+      <div class="period-nav">
+        <button type="button" id="prevPeriod" aria-label="Prethodni period">‹</button>
+        <span id="periodLabel"></span>
+        <button type="button" id="nextPeriod" aria-label="Sledeći period">›</button>
+        <button type="button" id="todayBtn" class="btn-ghost">Danas</button>
+      </div>
+    </header>
+
+    <section class="summary">
+      <article class="card income">
+        <div class="card-header">
+          <span class="card-icon">↑</span>
+          <span class="card-label">Prihodi</span>
+        </div>
+        <span class="card-value" id="totalIncome">0 RSD</span>
+      </article>
+      <article class="card expense">
+        <div class="card-header">
+          <span class="card-icon">↓</span>
+          <span class="card-label">Rashodi</span>
+        </div>
+        <span class="card-value" id="totalExpense">0 RSD</span>
+      </article>
+      <article class="card balance">
+        <div class="card-header">
+          <span class="card-icon">=</span>
+          <span class="card-label">Saldo</span>
+        </div>
+        <span class="card-value" id="totalBalance">0 RSD</span>
+      </article>
+    </section>
+
+    <main class="main-grid">
+      <section class="panel form-panel">
+        <h2>Nova transakcija</h2>
+        <form id="transactionForm">
+          <div class="type-toggle">
+            <label class="type-option">
+              <input type="radio" name="type" value="expense" checked>
+              <span>Rashod</span>
+            </label>
+            <label class="type-option">
+              <input type="radio" name="type" value="income">
+              <span>Prihod</span>
+            </label>
+          </div>
+
+          <label>
+            Iznos (RSD)
+            <input type="number" id="amount" min="0.01" step="0.01" required placeholder="npr. 1500">
+          </label>
+
+          <label>
+            Kategorija
+            <select id="category" required></select>
+          </label>
+
+          <label>
+            Opis
+            <input type="text" id="description" maxlength="100" placeholder="npr. Kafa, plata...">
+          </label>
+
+          <label>
+            Datum
+            <input type="date" id="date" required>
+          </label>
+
+          <button type="submit" class="btn-primary">Dodaj</button>
+        </form>
+      </section>
+
+      <section class="panel list-panel">
+        <div class="list-header">
+          <h2>Transakcije</h2>
+          <span class="count" id="transactionCount">0 stavki</span>
+        </div>
+        <ul id="transactionList" class="transaction-list"></ul>
+        <p id="emptyState" class="empty-state">Nema transakcija za izabrani period.</p>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
